@@ -3,24 +3,14 @@ import { ChannelType, PermissionFlagsBits } from "discord.js";
 import { db } from "../database/client";
 import { setBugChannel } from "../database/settings";
 
-const COMMAND_NAME = "assistant-config";
-const COMMAND_DESCRIPTION = "Manage this server's TT Assistant settings";
-
-const BUG_CHANNEL_GROUP = "bug-channel";
-const BUG_CHANNEL_GROUP_DESCRIPTION = "Where members should post bug reports";
-
-const SET_SUBCOMMAND = "set";
-const SET_SUBCOMMAND_DESCRIPTION = "Point /bug-report at a channel";
-
 const CHANNEL_OPTION = "channel";
-const CHANNEL_OPTION_DESCRIPTION = "The channel members should post bug reports in";
 
 export class AssistantConfigCommand extends Command {
     public constructor(context: Command.LoaderContext, options: Command.Options) {
         super(context, {
             ...options,
-            name: COMMAND_NAME,
-            description: COMMAND_DESCRIPTION,
+            name: "assistant-config",
+            description: "Manage this server's TT Assistant settings",
             preconditions: ["GuildOnly"],
         });
     }
@@ -28,21 +18,23 @@ export class AssistantConfigCommand extends Command {
     public override registerApplicationCommands(registry: Command.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName(COMMAND_NAME)
-                .setDescription(COMMAND_DESCRIPTION)
+                .setName(this.name)
+                .setDescription(this.description)
                 .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
                 .addSubcommandGroup((group) =>
                     group
-                        .setName(BUG_CHANNEL_GROUP)
-                        .setDescription(BUG_CHANNEL_GROUP_DESCRIPTION)
+                        .setName("bug-channel")
+                        .setDescription("Where members should post bug reports")
                         .addSubcommand((subcommand) =>
                             subcommand
-                                .setName(SET_SUBCOMMAND)
-                                .setDescription(SET_SUBCOMMAND_DESCRIPTION)
+                                .setName("set")
+                                .setDescription("Point /bug-report at a channel")
                                 .addChannelOption((option) =>
                                     option
                                         .setName(CHANNEL_OPTION)
-                                        .setDescription(CHANNEL_OPTION_DESCRIPTION)
+                                        .setDescription(
+                                            "The channel members should post bug reports in",
+                                        )
                                         .addChannelTypes(
                                             ChannelType.GuildText,
                                             ChannelType.GuildAnnouncement,

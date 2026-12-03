@@ -1,26 +1,15 @@
 import { Command } from "@sapphire/framework";
 import { EmbedBuilder } from "discord.js";
 
-const COMMAND_NAME = "data-dump";
-const COMMAND_DESCRIPTION = "Shows how to make a full data dump for a TornTools developer";
-const DATA_DUMP_COLOR = 0x00a500;
-
-const DATA_DUMP_URL =
-    "https://github.com/Mephiles/torntools_extension/wiki/FAQ#one-of-the-developers-asks-me-to-do-a-full-data-dump-how-can-i-do-that";
-
 const FULL_OPTION_NAME = "full";
-const FULL_OPTION_DESCRIPTION = "Show the unreduced variant, DebugFunctions.fullDataDump(false)";
-
-const DATA_DUMP_FOOTER =
-    "API keys are redacted automatically but it still contains other data you don't want public. Only share the file with a TornTools developer.";
 
 /** Pure builder so the guide content lives in exactly one place. */
 function buildDataDumpEmbed({ full }: { full: boolean }): EmbedBuilder {
     return new EmbedBuilder()
-        .setColor(DATA_DUMP_COLOR)
+        .setColor(0x00a500)
         .setTitle("🗂️ How to do a full data dump")
         .setDescription(
-            `A developer asked you for your TornTools data. The official guide is in the [FAQ](${DATA_DUMP_URL}).`,
+            "A developer asked you for your TornTools data. The official guide is in the [FAQ](https://github.com/Mephiles/torntools_extension/wiki/FAQ#one-of-the-developers-asks-me-to-do-a-full-data-dump-how-can-i-do-that).",
         )
         .addFields(
             {
@@ -44,15 +33,17 @@ function buildDataDumpEmbed({ full }: { full: boolean }): EmbedBuilder {
                 value: "`torntools-full-data-dump.json` downloads automatically. If it doesn't, go back to the settings page and finish the download process there. Then attach the file where the developer asked for it.",
             },
         )
-        .setFooter({ text: DATA_DUMP_FOOTER });
+        .setFooter({
+            text: "API keys are redacted automatically but it still contains other data you don't want public. Only share the file with a TornTools developer.",
+        });
 }
 
 export class DataDumpCommand extends Command {
     public constructor(context: Command.LoaderContext, options: Command.Options) {
         super(context, {
             ...options,
-            name: COMMAND_NAME,
-            description: COMMAND_DESCRIPTION,
+            name: "data-dump",
+            description: "Shows how to make a full data dump for a TornTools developer",
             preconditions: ["GuildOnly"],
         });
     }
@@ -60,13 +51,15 @@ export class DataDumpCommand extends Command {
     public override registerApplicationCommands(registry: Command.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName(COMMAND_NAME)
-                .setDescription(COMMAND_DESCRIPTION)
+                .setName(this.name)
+                .setDescription(this.description)
                 .setDefaultMemberPermissions(null)
                 .addBooleanOption((option) =>
                     option
                         .setName(FULL_OPTION_NAME)
-                        .setDescription(FULL_OPTION_DESCRIPTION)
+                        .setDescription(
+                            "Show the unreduced variant, DebugFunctions.fullDataDump(false)",
+                        )
                         .setRequired(false),
                 ),
         );

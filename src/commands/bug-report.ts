@@ -3,12 +3,6 @@ import { EmbedBuilder } from "discord.js";
 import { db } from "../database/client";
 import { getBugChannel } from "../database/settings";
 
-const COMMAND_NAME = "bug-report";
-const COMMAND_DESCRIPTION = "Shows what information a bug report should contain";
-const BUG_REPORT_COLOR = 0x00a500;
-
-const BUG_REPORT_FOOTER = "Bugs without this info usually can't be reproduced or fixed. Thanks!";
-
 /** Pure builder so the checklist content lives in exactly one place. */
 function buildBugReportEmbed(bugChannelId: string | null): EmbedBuilder {
     const description = bugChannelId
@@ -16,7 +10,7 @@ function buildBugReportEmbed(bugChannelId: string | null): EmbedBuilder {
         : "To help us find and fix your issue, please include all of this:";
 
     return new EmbedBuilder()
-        .setColor(BUG_REPORT_COLOR)
+        .setColor(0x00a500)
         .setTitle("📋 How to report a bug")
         .setDescription(description)
         .addFields(
@@ -36,15 +30,17 @@ function buildBugReportEmbed(bugChannelId: string | null): EmbedBuilder {
             },
             { name: "Device + OS", value: "e.g. PC with Windows 11, Android or iOS." },
         )
-        .setFooter({ text: BUG_REPORT_FOOTER });
+        .setFooter({
+            text: "Bugs without this info usually can't be reproduced or fixed. Thanks!",
+        });
 }
 
 export class BugReportCommand extends Command {
     public constructor(context: Command.LoaderContext, options: Command.Options) {
         super(context, {
             ...options,
-            name: COMMAND_NAME,
-            description: COMMAND_DESCRIPTION,
+            name: "bug-report",
+            description: "Shows what information a bug report should contain",
             preconditions: ["GuildOnly"],
         });
     }
@@ -52,8 +48,8 @@ export class BugReportCommand extends Command {
     public override registerApplicationCommands(registry: Command.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName(COMMAND_NAME)
-                .setDescription(COMMAND_DESCRIPTION)
+                .setName(this.name)
+                .setDescription(this.description)
                 .setDefaultMemberPermissions(null),
         );
     }
