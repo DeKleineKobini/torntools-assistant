@@ -46,6 +46,7 @@ export class AssistantConfigCommand extends Command {
                                         .addChannelTypes(
                                             ChannelType.GuildText,
                                             ChannelType.GuildAnnouncement,
+                                            ChannelType.GuildForum,
                                         )
                                         .setRequired(true),
                                 ),
