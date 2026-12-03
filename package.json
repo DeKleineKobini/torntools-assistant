@@ -8,19 +8,25 @@
     "scripts": {
         "dev": "bun --watch src/index.ts",
         "start": "bun src/index.ts",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "bun src/database/migrate.ts",
+        "test": "bun test",
+        "typecheck": "tsc --noEmit",
         "format": "oxfmt .",
         "format:check": "oxfmt --check .",
         "lint": "oxlint .",
-        "check": "oxlint . && oxfmt --check .",
+        "check": "oxlint . && oxfmt --check . && tsc --noEmit",
         "check:write": "oxlint --fix . && oxfmt ."
     },
     "dependencies": {
         "@sapphire/framework": "^5.5.1",
         "discord.js": "^14.28.1",
-        "dotenv": "^18.0.9"
+        "dotenv": "^18.0.9",
+        "drizzle-orm": "^0.45.4"
     },
     "devDependencies": {
         "@types/bun": "^1.4.4",
+        "drizzle-kit": "^0.31.11",
         "oxfmt": "^0.77.0",
         "oxlint": "^1.92.0",
         "typescript": "^6.0.3"

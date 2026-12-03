@@ -3,13 +3,13 @@
 Discord bot for the Torn Tools community. Its `/bug-report` command posts a checklist of the
 information a bug report must contain, so members know what to include before filing one, and its
 `/data-dump` command explains how to create a full data dump when a developer asks for one.
+`/assistant-config` lets a server point `/bug-report` at its own bug report channel.
 
 ## Add the bot to your server
 
 [**Invite link**](https://discord.com/oauth2/authorize?client_id=1559938950225993872&permissions=19456&scope=bot+applications.commands)
 
-Scopes requested: `bot` + `applications.commands` (the second scope registers the `/bug-report`
-slash command).
+Scopes requested: `bot` + `applications.commands` (the second scope registers the slash commands).
 
 ## Permissions
 
@@ -41,18 +41,40 @@ other elevated permission. It needs no privileged gateway intents.
     ```
 
 `/bug-report` is registered globally on startup; the first registration can take a while to show
-up in Discord. Environment variables: `DISCORD_TOKEN`.
+up in Discord. Environment variables: `DISCORD_TOKEN`, and optionally `DATABASE_PATH` (defaults to
+`data/assistant.sqlite`).
+
+The bot keeps settings in SQLite, so apply the migrations once before the first start (and after
+every update that ships a new migration):
+
+```bash
+bun run db:migrate
+```
+
+The bot refuses to start when the database has no tables, so a forgotten migration fails loudly
+instead of silently behaving as if nothing were configured.
 
 ## Commands
 
-| Command       | Purpose                                                                                |
-| ------------- | -------------------------------------------------------------------------------------- |
-| `/bug-report` | Post the bug report checklist. Open to everyone, usable in any channel.                |
-| `/data-dump`  | Post the full data dump guide, with an optional `full` flag for `fullDataDump(false)`. |
+| Command             | Purpose                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/bug-report`       | Post the bug report checklist, pointing at the server's configured bug channel.                        |
+| `/data-dump`        | Post the full data dump guide, with an optional `full` flag for `fullDataDump(false)`.                 |
+| `/assistant-config` | Server settings. `bug-channel set channel:#x` sets where `/bug-report` points. Requires Manage Server. |
+
+`/assistant-config` is gated on the **user's** Manage Server permission; the bot itself still needs
+nothing beyond the permissions listed above.
 
 ## Development
 
 ```bash
 bun run check         # oxlint + oxfmt --check
 bun run check:write   # auto-fix lint issues and formatting
+bun run test          # bun test
+bun run db:generate   # new migration from src/database/schema.ts after a schema change
+bun run db:migrate    # apply migrations to the configured database
 ```
+
+The database layer is Drizzle ORM over `bun:sqlite` (`src/database/`). Switching to another database
+means changing the driver in `src/database/client.ts` and the dialect in `drizzle.config.ts`; the
+schema in `src/database/schema.ts` and the settings helpers stay as they are.

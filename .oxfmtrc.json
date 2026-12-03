@@ -9,5 +9,5 @@
     "trailingComma": "all",
     "arrowParens": "always",
     "bracketSpacing": true,
-    "ignorePatterns": ["bun.lock"]
+    "ignorePatterns": ["bun.lock", "drizzle/**"]
 }

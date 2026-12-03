@@ -9,6 +9,9 @@ node_modules/
 logs
 *.log
 
+# Bot database
+data/
+
 # Editor
 .idea
 

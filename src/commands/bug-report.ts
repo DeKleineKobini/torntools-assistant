@@ -1,5 +1,7 @@
 import { Command } from "@sapphire/framework";
 import { EmbedBuilder } from "discord.js";
+import { db } from "../database/client";
+import { getBugChannel } from "../database/settings";
 
 const COMMAND_NAME = "bug-report";
 const COMMAND_DESCRIPTION = "Shows what information a bug report should contain";
@@ -8,11 +10,15 @@ const BUG_REPORT_COLOR = 0x00a500;
 const BUG_REPORT_FOOTER = "Bugs without this info usually can't be reproduced or fixed. Thanks!";
 
 /** Pure builder so the checklist content lives in exactly one place. */
-function buildBugReportEmbed(): EmbedBuilder {
+function buildBugReportEmbed(bugChannelId: string | null): EmbedBuilder {
+    const description = bugChannelId
+        ? `To help us find and fix your issue, please include all of this and post it in <#${bugChannelId}>:`
+        : "To help us find and fix your issue, please include all of this:";
+
     return new EmbedBuilder()
         .setColor(BUG_REPORT_COLOR)
         .setTitle("📋 How to report a bug")
-        .setDescription("To help us find and fix your issue, please include all of this:")
+        .setDescription(description)
         .addFields(
             {
                 name: "Description of the problem",
@@ -53,6 +59,8 @@ export class BugReportCommand extends Command {
     }
 
     public async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
-        await interaction.reply({ embeds: [buildBugReportEmbed()] });
+        const bugChannelId = getBugChannel(db, interaction.guildId!);
+
+        await interaction.reply({ embeds: [buildBugReportEmbed(bugChannelId)] });
     }
 }

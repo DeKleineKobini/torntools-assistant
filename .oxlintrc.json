@@ -5,7 +5,7 @@
         "node": true,
         "es2024": true
     },
-    "ignorePatterns": ["bun.lock"],
+    "ignorePatterns": ["bun.lock", "drizzle/**"],
     "rules": {
         "import/no-unassigned-import": "off"
     }
