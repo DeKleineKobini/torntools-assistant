@@ -56,11 +56,12 @@ instead of silently behaving as if nothing were configured.
 
 ## Commands
 
-| Command             | Purpose                                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/bug-report`       | Post the bug report checklist, pointing at the server's configured bug channel.                        |
-| `/data-dump`        | Post the full data dump guide, with an optional `full` flag for `fullDataDump(false)`.                 |
-| `/assistant-config` | Server settings. `bug-channel set channel:#x` sets where `/bug-report` points. Requires Manage Server. |
+| Command              | Purpose                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/bug-report`        | Post the bug report checklist, pointing at the server's configured bug channel.                        |
+| `/data-dump`         | Post the full data dump guide, with an optional `full` flag for `fullDataDump(false)`.                 |
+| `/install-torntools` | Post the store links for every platform, with the browsers each listing covers.                        |
+| `/assistant-config`  | Server settings. `bug-channel set channel:#x` sets where `/bug-report` points. Requires Manage Server. |
 
 `/assistant-config` is gated on the **user's** Manage Server permission; the bot itself still needs
 nothing beyond the permissions listed above.
