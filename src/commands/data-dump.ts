@@ -1,4 +1,4 @@
-import { Command } from "@sapphire/framework";
+import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
 import { EmbedBuilder } from "discord.js";
 
 const FULL_OPTION_NAME = "full";
@@ -44,7 +44,7 @@ export class DataDumpCommand extends Command {
             ...options,
             name: "data-dump",
             description: "Shows how to make a full data dump for a TornTools developer",
-            preconditions: ["GuildOnly"],
+            runIn: CommandOptionsRunTypeEnum.GuildAny,
         });
     }
 

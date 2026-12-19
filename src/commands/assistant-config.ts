@@ -1,4 +1,4 @@
-import { Command } from "@sapphire/framework";
+import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
 import { ChannelType, PermissionFlagsBits } from "discord.js";
 import { db } from "../database/client";
 import { setBugChannel } from "../database/settings";
@@ -11,7 +11,7 @@ export class AssistantConfigCommand extends Command {
             ...options,
             name: "assistant-config",
             description: "Manage this server's TT Assistant settings",
-            preconditions: ["GuildOnly"],
+            runIn: CommandOptionsRunTypeEnum.GuildAny,
         });
     }
 

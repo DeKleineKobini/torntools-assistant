@@ -1,4 +1,4 @@
-import { Command } from "@sapphire/framework";
+import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
 import { EmbedBuilder } from "discord.js";
 
 function buildInstallEmbed(): EmbedBuilder {
@@ -53,7 +53,7 @@ export class InstallTorntoolsCommand extends Command {
             ...options,
             name: "install-torntools",
             description: "Shows where to install TornTools for each browser",
-            preconditions: ["GuildOnly"],
+            runIn: CommandOptionsRunTypeEnum.GuildAny,
         });
     }
 

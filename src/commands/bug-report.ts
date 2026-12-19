@@ -1,4 +1,4 @@
-import { Command } from "@sapphire/framework";
+import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
 import { EmbedBuilder } from "discord.js";
 import { db } from "../database/client";
 import { getBugChannel } from "../database/settings";
@@ -41,7 +41,7 @@ export class BugReportCommand extends Command {
             ...options,
             name: "bug-report",
             description: "Shows what information a bug report should contain",
-            preconditions: ["GuildOnly"],
+            runIn: CommandOptionsRunTypeEnum.GuildAny,
         });
     }
 
