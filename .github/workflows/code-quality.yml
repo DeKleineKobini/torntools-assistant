@@ -1,0 +1,42 @@
+name: Code Quality
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    code-quality:
+        name: Code Quality / ${{ matrix.check.name }}
+        runs-on: ubuntu-latest
+
+        strategy:
+            fail-fast: false
+            matrix:
+                check:
+                    - name: Oxlint
+                      command: bun run lint
+                    - name: Type check
+                      command: bun run typecheck
+                    - name: Format
+                      command: bun run format:check
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
+            - name: ${{ matrix.check.name }}
+              run: ${{ matrix.check.command }}
