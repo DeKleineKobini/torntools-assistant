@@ -22,11 +22,7 @@ migrate(db, { migrationsFolder: "drizzle" });
 test("first view creates all stores as awaiting approval", () => {
     ensureVersion(db, "1.0.0");
 
-    expect(getVersionRows(db, "1.0.0").map((row) => row.status)).toEqual([
-        "awaiting",
-        "awaiting",
-        "awaiting",
-    ]);
+    expect(getVersionRows(db, "1.0.0").map((row) => row.status)).toEqual(["awaiting", "awaiting", "awaiting"]);
 });
 
 test("a live check only updates awaiting stores", () => {
@@ -77,9 +73,7 @@ test("awaiting rows can be filtered by last check age", () => {
 
     const overdue = getAwaitingRows(db, 1500).map((row) => `${row.version}:${row.store}`);
     expect(overdue).toContain("1.4.0:chrome");
-    expect(getAwaitingRows(db, 500).map((row) => `${row.version}:${row.store}`)).not.toContain(
-        "1.4.0:chrome",
-    );
+    expect(getAwaitingRows(db, 500).map((row) => `${row.version}:${row.store}`)).not.toContain("1.4.0:chrome");
 });
 
 test("tracked messages are saved and overwritten", () => {
@@ -102,15 +96,9 @@ test("the embed shows manual notes only for cancelled and on hold", () => {
     const embed = buildStatusEmbed("3.0.0", getVersionRows(db, "3.0.0")).toJSON();
     const fields = embed.fields ?? [];
 
-    expect(fields.find((field) => field.name === "Chrome Web Store")?.value).toContain(
-        "waiting on review",
-    );
-    expect(fields.find((field) => field.name === "Firefox Add-ons")?.value).toContain(
-        "duplicate upload",
-    );
-    expect(fields.find((field) => field.name === "Microsoft Edge Add-ons")?.value).toContain(
-        "Last check failed",
-    );
+    expect(fields.find((field) => field.name === "Chrome Web Store")?.value).toContain("waiting on review");
+    expect(fields.find((field) => field.name === "Firefox Add-ons")?.value).toContain("duplicate upload");
+    expect(fields.find((field) => field.name === "Microsoft Edge Add-ons")?.value).toContain("Last check failed");
     expect(embed.footer?.text).toContain("Last checked");
     expect(embed.footer?.text).not.toContain("<t:");
 });

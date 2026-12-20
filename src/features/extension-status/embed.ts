@@ -14,9 +14,7 @@ function pickColor(rows: StatusRow[]): HexColorString {
 }
 
 export function buildStatusEmbed(version: string, rows: StatusRow[]): EmbedBuilder {
-    const embed = new EmbedBuilder()
-        .setColor(pickColor(rows))
-        .setTitle(`Extension upload status — v${version}`);
+    const embed = new EmbedBuilder().setColor(pickColor(rows)).setTitle(`Extension upload status — v${version}`);
 
     for (const row of rows) {
         const lines = [`${STATUS_EMOJIS[row.status]} **${STATUS_LABELS[row.status]}**`];
@@ -33,16 +31,11 @@ export function buildStatusEmbed(version: string, rows: StatusRow[]): EmbedBuild
     }
 
     const checkedAt = rows.reduce<number | null>(
-        (latest, row) =>
-            row.lastCheckedAt !== null && (latest === null || row.lastCheckedAt > latest)
-                ? row.lastCheckedAt
-                : latest,
+        (latest, row) => (row.lastCheckedAt !== null && (latest === null || row.lastCheckedAt > latest) ? row.lastCheckedAt : latest),
         null,
     );
     embed.setFooter({
-        text: checkedAt
-            ? `Last checked ${new Date(checkedAt).toISOString().slice(0, 16).replace("T", " ")} UTC`
-            : "Never checked",
+        text: checkedAt ? `Last checked ${new Date(checkedAt).toISOString().slice(0, 16).replace("T", " ")} UTC` : "Never checked",
     });
 
     return embed;

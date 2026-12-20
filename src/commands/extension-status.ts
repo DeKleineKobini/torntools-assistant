@@ -1,27 +1,9 @@
 import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
 import { MessageFlags, PermissionFlagsBits } from "discord.js";
 import { db } from "../database/client";
-import {
-    ensureVersion,
-    getTrackedMessage,
-    getVersionRows,
-    listTrackedVersions,
-    setStoreStatus,
-} from "../database/extension-status";
-import {
-    checkAwaitingRows,
-    deleteTrackedMessage,
-    refreshTrackedMessage,
-    sendTrackedMessage,
-    trackedMessageExists,
-} from "../features/extension-status/service";
-import {
-    STATUS_LABELS,
-    STORES,
-    STORE_LABELS,
-    type ManualStatus,
-    type Store,
-} from "../features/extension-status/stores";
+import { ensureVersion, getTrackedMessage, getVersionRows, listTrackedVersions, setStoreStatus } from "../database/extension-status";
+import { checkAwaitingRows, deleteTrackedMessage, refreshTrackedMessage, sendTrackedMessage, trackedMessageExists } from "../features/extension-status/service";
+import { STATUS_LABELS, STORES, STORE_LABELS, type ManualStatus, type Store } from "../features/extension-status/stores";
 
 const VERSION_OPTION = "version";
 const STORE_OPTION = "store";
@@ -53,23 +35,13 @@ export class ExtensionStatusCommand extends Command {
                     subcommand
                         .setName("view")
                         .setDescription("Post and keep a status message updated for a version")
-                        .addStringOption((option) =>
-                            option
-                                .setName(VERSION_OPTION)
-                                .setDescription("Extension version, e.g. 9.5.0")
-                                .setRequired(true),
-                        ),
+                        .addStringOption((option) => option.setName(VERSION_OPTION).setDescription("Extension version, e.g. 9.5.0").setRequired(true)),
                 )
                 .addSubcommand((subcommand) =>
                     subcommand
                         .setName("set")
                         .setDescription("Manually set a store's status for a version")
-                        .addStringOption((option) =>
-                            option
-                                .setName(VERSION_OPTION)
-                                .setDescription("Extension version, e.g. 9.5.0")
-                                .setRequired(true),
-                        )
+                        .addStringOption((option) => option.setName(VERSION_OPTION).setDescription("Extension version, e.g. 9.5.0").setRequired(true))
                         .addStringOption((option) =>
                             option
                                 .setName(STORE_OPTION)
@@ -90,11 +62,7 @@ export class ExtensionStatusCommand extends Command {
                                 .addChoices(...MANUAL_STATUS_CHOICES),
                         )
                         .addStringOption((option) =>
-                            option
-                                .setName(INFO_OPTION)
-                                .setDescription("Optional note shown with cancelled/on hold")
-                                .setMaxLength(1000)
-                                .setRequired(false),
+                            option.setName(INFO_OPTION).setDescription("Optional note shown with cancelled/on hold").setMaxLength(1000).setRequired(false),
                         ),
                 )
                 .addSubcommand((subcommand) =>
@@ -102,24 +70,15 @@ export class ExtensionStatusCommand extends Command {
                         .setName("delete")
                         .setDescription("Delete a tracked status view for a version")
                         .addStringOption((option) =>
-                            option
-                                .setName(VERSION_OPTION)
-                                .setDescription("Extension version, e.g. 9.5.0")
-                                .setAutocomplete(true)
-                                .setRequired(true),
+                            option.setName(VERSION_OPTION).setDescription("Extension version, e.g. 9.5.0").setAutocomplete(true).setRequired(true),
                         ),
                 ),
         );
     }
 
-    public override async autocompleteRun(
-        interaction: Parameters<NonNullable<Command["autocompleteRun"]>>[0],
-    ) {
+    public override async autocompleteRun(interaction: Parameters<NonNullable<Command["autocompleteRun"]>>[0]) {
         const focused = interaction.options.getFocused(true);
-        if (
-            interaction.options.getSubcommand(false) === "delete" &&
-            focused.name === VERSION_OPTION
-        ) {
+        if (interaction.options.getSubcommand(false) === "delete" && focused.name === VERSION_OPTION) {
             const query = String(focused.value).toLowerCase();
             const choices = listTrackedVersions(db)
                 .filter((version) => version.toLowerCase().includes(query))
@@ -188,9 +147,7 @@ export class ExtensionStatusCommand extends Command {
 
         const deleted = await deleteTrackedMessage(interaction.client, version);
         await interaction.editReply({
-            content: deleted
-                ? `Deleted status view for v${version}.`
-                : `No tracked status view for v${version}.`,
+            content: deleted ? `Deleted status view for v${version}.` : `No tracked status view for v${version}.`,
         });
     }
 
@@ -211,15 +168,7 @@ export class ExtensionStatusCommand extends Command {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
         ensureVersion(db, version);
-        setStoreStatus(
-            db,
-            version,
-            store,
-            status,
-            status === "awaiting" ? null : info,
-            interaction.user.id,
-            Date.now(),
-        );
+        setStoreStatus(db, version, store, status, status === "awaiting" ? null : info, interaction.user.id, Date.now());
 
         if (getTrackedMessage(db, version)) {
             await refreshTrackedMessage(interaction.client, version);

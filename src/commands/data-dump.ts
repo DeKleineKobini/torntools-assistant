@@ -22,11 +22,7 @@ function buildDataDumpEmbed({ full }: { full: boolean }): EmbedBuilder {
             },
             {
                 name: ":three: Run this command in the console tab",
-                value: [
-                    "```js",
-                    full ? "DebugFunctions.fullDataDump(false)" : "DebugFunctions.fullDataDump()",
-                    "```",
-                ].join("\n"),
+                value: ["```js", full ? "DebugFunctions.fullDataDump(false)" : "DebugFunctions.fullDataDump()", "```"].join("\n"),
             },
             {
                 name: ":four: Download and share the file",
@@ -55,12 +51,7 @@ export class DataDumpCommand extends Command {
                 .setDescription(this.description)
                 .setDefaultMemberPermissions(null)
                 .addBooleanOption((option) =>
-                    option
-                        .setName(FULL_OPTION_NAME)
-                        .setDescription(
-                            "Show the unreduced variant, DebugFunctions.fullDataDump(false)",
-                        )
-                        .setRequired(false),
+                    option.setName(FULL_OPTION_NAME).setDescription("Show the unreduced variant, DebugFunctions.fullDataDump(false)").setRequired(false),
                 ),
         );
     }

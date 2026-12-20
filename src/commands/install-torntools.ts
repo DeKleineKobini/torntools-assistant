@@ -5,9 +5,7 @@ function buildInstallEmbed(): EmbedBuilder {
     return new EmbedBuilder()
         .setColor("#00a500")
         .setTitle(":arrow_down: Install TornTools")
-        .setDescription(
-            "Pick the store for your browser. Each listing covers the browsers listed under it.",
-        )
+        .setDescription("Pick the store for your browser. Each listing covers the browsers listed under it.")
         .addFields(
             {
                 name: "Chrome Web Store",
@@ -32,10 +30,7 @@ function buildInstallEmbed(): EmbedBuilder {
             },
             {
                 name: "iOS",
-                value: [
-                    "[Install from the App Store](https://apps.apple.com/us/app/torn-tools/id6499275748)",
-                    "**Browsers:** Safari.",
-                ].join("\n"),
+                value: ["[Install from the App Store](https://apps.apple.com/us/app/torn-tools/id6499275748)", "**Browsers:** Safari."].join("\n"),
             },
             {
                 name: "Userscripts (Greasy Fork)",
@@ -58,12 +53,7 @@ export class InstallTorntoolsCommand extends Command {
     }
 
     public override registerApplicationCommands(registry: Command.Registry) {
-        registry.registerChatInputCommand((builder) =>
-            builder
-                .setName(this.name)
-                .setDescription(this.description)
-                .setDefaultMemberPermissions(null),
-        );
+        registry.registerChatInputCommand((builder) => builder.setName(this.name).setDescription(this.description).setDefaultMemberPermissions(null));
     }
 
     public async chatInputRun(interaction: Command.ChatInputCommandInteraction) {

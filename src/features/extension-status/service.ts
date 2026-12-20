@@ -34,12 +34,7 @@ function isSendableChannel(channel: unknown): channel is SendableChannel {
         send?: unknown;
         messages?: unknown;
     };
-    return (
-        candidate?.isTextBased?.() === true &&
-        candidate.isDMBased?.() === false &&
-        typeof candidate.send === "function" &&
-        candidate.messages !== undefined
-    );
+    return candidate?.isTextBased?.() === true && candidate.isDMBased?.() === false && typeof candidate.send === "function" && candidate.messages !== undefined;
 }
 
 /** Checks the given awaiting rows against the stores and applies the results. Returns changed versions. */
@@ -66,10 +61,7 @@ export async function checkAwaitingRows(rows: StatusRow[]): Promise<string[]> {
     return [...changed];
 }
 
-export async function trackedMessageExists(
-    client: StatusClient,
-    tracked: TrackedMessage,
-): Promise<boolean> {
+export async function trackedMessageExists(client: StatusClient, tracked: TrackedMessage): Promise<boolean> {
     try {
         const channel = await client.channels.fetch(tracked.channelId);
         if (!isSendableChannel(channel)) return false;
@@ -139,10 +131,7 @@ export async function refreshTrackedMessage(client: StatusClient, version: strin
     }
 }
 
-export async function deleteTrackedMessage(
-    client: StatusClient,
-    version: string,
-): Promise<boolean> {
+export async function deleteTrackedMessage(client: StatusClient, version: string): Promise<boolean> {
     const tracked = getTrackedMessage(db, version);
     if (!tracked) return false;
 

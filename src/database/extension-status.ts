@@ -20,23 +20,14 @@ export interface TrackedMessage {
 
 export function ensureVersion(db: Database, version: string): void {
     for (const store of STORES) {
-        db.insert(extensionStatus)
-            .values({ version, store, status: "awaiting" })
-            .onConflictDoNothing()
-            .run();
+        db.insert(extensionStatus).values({ version, store, status: "awaiting" }).onConflictDoNothing().run();
     }
 }
 
 export function getVersionRows(db: Database, version: string): StatusRow[] {
-    const rows = db
-        .select()
-        .from(extensionStatus)
-        .where(eq(extensionStatus.version, version))
-        .all();
+    const rows = db.select().from(extensionStatus).where(eq(extensionStatus.version, version)).all();
 
-    return STORES.map((store) => rows.find((row) => row.store === store)).filter(
-        (row): row is StatusRow => row !== undefined,
-    );
+    return STORES.map((store) => rows.find((row) => row.store === store)).filter((row): row is StatusRow => row !== undefined);
 }
 
 export function getTrackedMessage(db: Database, version: string): TrackedMessage | null {
@@ -64,12 +55,7 @@ export function deleteTrackedMessage(db: Database, version: string): void {
     db.delete(extensionStatusMessages).where(eq(extensionStatusMessages.version, version)).run();
 }
 
-export function saveTrackedMessage(
-    db: Database,
-    version: string,
-    channelId: string,
-    messageId: string,
-): void {
+export function saveTrackedMessage(db: Database, version: string, channelId: string, messageId: string): void {
     db.insert(extensionStatusMessages)
         .values({ version, channelId, messageId })
         .onConflictDoUpdate({
@@ -79,38 +65,18 @@ export function saveTrackedMessage(
         .run();
 }
 
-export function applyCheckResult(
-    db: Database,
-    version: string,
-    store: Store,
-    result: "live" | "not_live" | "failed",
-    now: number,
-): void {
+export function applyCheckResult(db: Database, version: string, store: Store, result: "live" | "not_live" | "failed", now: number): void {
     db.update(extensionStatus)
         .set({
             status: result === "live" ? "live" : "awaiting",
             lastCheckedAt: now,
             lastCheckFailed: result === "failed",
         })
-        .where(
-            and(
-                eq(extensionStatus.version, version),
-                eq(extensionStatus.store, store),
-                eq(extensionStatus.status, "awaiting"),
-            ),
-        )
+        .where(and(eq(extensionStatus.version, version), eq(extensionStatus.store, store), eq(extensionStatus.status, "awaiting")))
         .run();
 }
 
-export function setStoreStatus(
-    db: Database,
-    version: string,
-    store: Store,
-    status: Status,
-    info: string | null,
-    changedBy: string,
-    now: number,
-): void {
+export function setStoreStatus(db: Database, version: string, store: Store, status: Status, info: string | null, changedBy: string, now: number): void {
     db.update(extensionStatus)
         .set({ status, info, changedBy, changedAt: now })
         .where(and(eq(extensionStatus.version, version), eq(extensionStatus.store, store)))
@@ -120,16 +86,7 @@ export function setStoreStatus(
 /** Awaiting rows, optionally only those never checked or checked before `cutoff`. */
 export function getAwaitingRows(db: Database, cutoff?: number): StatusRow[] {
     const awaiting = eq(extensionStatus.status, "awaiting");
-    const where =
-        cutoff === undefined
-            ? awaiting
-            : and(
-                  awaiting,
-                  or(
-                      isNull(extensionStatus.lastCheckedAt),
-                      lt(extensionStatus.lastCheckedAt, cutoff),
-                  ),
-              );
+    const where = cutoff === undefined ? awaiting : and(awaiting, or(isNull(extensionStatus.lastCheckedAt), lt(extensionStatus.lastCheckedAt, cutoff)));
 
     return db.select().from(extensionStatus).where(where).all() as StatusRow[];
 }

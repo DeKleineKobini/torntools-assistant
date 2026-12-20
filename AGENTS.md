@@ -17,4 +17,4 @@ bun run db:generate   # new migration from src/database/schema.ts
 bun run db:migrate    # apply migrations
 ```
 
-Formatting is oxfmt (4 spaces, double quotes, 100 columns, trailing commas); linting is oxlint.
+Formatting is oxfmt (4 spaces, double quotes, 160 columns, trailing commas); linting is oxlint.

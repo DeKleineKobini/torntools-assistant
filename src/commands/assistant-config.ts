@@ -32,14 +32,8 @@ export class AssistantConfigCommand extends Command {
                                 .addChannelOption((option) =>
                                     option
                                         .setName(CHANNEL_OPTION)
-                                        .setDescription(
-                                            "The channel members should post bug reports in",
-                                        )
-                                        .addChannelTypes(
-                                            ChannelType.GuildText,
-                                            ChannelType.GuildAnnouncement,
-                                            ChannelType.GuildForum,
-                                        )
+                                        .setDescription("The channel members should post bug reports in")
+                                        .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement, ChannelType.GuildForum)
                                         .setRequired(true),
                                 ),
                         ),

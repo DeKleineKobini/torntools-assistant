@@ -46,12 +46,7 @@ export class BugReportCommand extends Command {
     }
 
     public override registerApplicationCommands(registry: Command.Registry) {
-        registry.registerChatInputCommand((builder) =>
-            builder
-                .setName(this.name)
-                .setDescription(this.description)
-                .setDefaultMemberPermissions(null),
-        );
+        registry.registerChatInputCommand((builder) => builder.setName(this.name).setDescription(this.description).setDefaultMemberPermissions(null));
     }
 
     public async chatInputRun(interaction: Command.ChatInputCommandInteraction) {

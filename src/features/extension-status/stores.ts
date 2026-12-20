@@ -27,15 +27,12 @@ export const STATUS_EMOJIS: Record<Status, string> = {
     on_hold: ":pause_button:",
 };
 
-const CHROME_LISTING_URL =
-    "https://chromewebstore.google.com/detail/torntools/hjpaapdjcgbmeikfnahipphknonhlhib";
-const EDGE_DETAILS_URL =
-    "https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/jpjcipoihjdechmeakebibhfhnmgflhj";
+const CHROME_LISTING_URL = "https://chromewebstore.google.com/detail/torntools/hjpaapdjcgbmeikfnahipphknonhlhib";
+const EDGE_DETAILS_URL = "https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/jpjcipoihjdechmeakebibhfhnmgflhj";
 const FIREFOX_VERSION_URL = "https://addons.mozilla.org/api/v5/addons/addon/torn-tools/versions";
 
 const HEADERS = {
-    "user-agent":
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
 };
 
 /** The public listing embeds the live version in its manifest JSON (and in the Version row). */
