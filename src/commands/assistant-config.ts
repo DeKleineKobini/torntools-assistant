@@ -1,5 +1,5 @@
 import { Command, CommandOptionsRunTypeEnum } from "@sapphire/framework";
-import { ChannelType, PermissionFlagsBits } from "discord.js";
+import { ChannelType, MessageFlags, PermissionFlagsBits } from "discord.js";
 import { db } from "../database/client";
 import { setBugChannel } from "../database/settings";
 
@@ -54,7 +54,7 @@ export class AssistantConfigCommand extends Command {
 
         await interaction.reply({
             content: `Bug reports now point to <#${channel.id}>.`,
-            ephemeral: true,
+            flags: MessageFlags.Ephemeral,
         });
     }
 }
