@@ -2,6 +2,7 @@ import { SapphireClient } from "@sapphire/framework";
 import { GatewayIntentBits } from "discord.js";
 import { DISCORD_TOKEN } from "./config";
 import { assertDatabaseReady } from "./database/client";
+import { startStatusPolling } from "./features/extension-status/service";
 
 async function main(): Promise<void> {
     assertDatabaseReady();
@@ -13,6 +14,7 @@ async function main(): Promise<void> {
     });
 
     await client.login(DISCORD_TOKEN);
+    startStatusPolling(client);
 }
 
 main().catch((error) => {
