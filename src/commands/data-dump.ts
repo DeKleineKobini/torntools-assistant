@@ -6,8 +6,8 @@ const FULL_OPTION_NAME = "full";
 /** Pure builder so the guide content lives in exactly one place. */
 function buildDataDumpEmbed({ full }: { full: boolean }): EmbedBuilder {
     return new EmbedBuilder()
-        .setColor(0x00a500)
-        .setTitle("🗂️ How to do a full data dump")
+        .setColor("#00a500")
+        .setTitle(":card_index_dividers: How to do a full data dump")
         .setDescription(
             "A developer asked you for your TornTools data. The official guide is in the [FAQ](https://github.com/Mephiles/torntools_extension/wiki/FAQ#one-of-the-developers-asks-me-to-do-a-full-data-dump-how-can-i-do-that).",
         )

@@ -21,10 +21,10 @@ export const STATUS_LABELS: Record<Status, string> = {
 };
 
 export const STATUS_EMOJIS: Record<Status, string> = {
-    awaiting: "⏳",
-    live: "✅",
-    cancelled: "🚫",
-    on_hold: "⏸️",
+    awaiting: ":hourglass_flowing_sand:",
+    live: ":white_check_mark:",
+    cancelled: ":no_entry_sign:",
+    on_hold: ":pause_button:",
 };
 
 const CHROME_LISTING_URL =

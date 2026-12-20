@@ -10,8 +10,8 @@ function buildBugReportEmbed(bugChannelId: string | null): EmbedBuilder {
         : "To help us find and fix your issue, please include all of this:";
 
     return new EmbedBuilder()
-        .setColor(0x00a500)
-        .setTitle("📋 How to report a bug")
+        .setColor("#00a500")
+        .setTitle(":clipboard: How to report a bug")
         .setDescription(description)
         .addFields(
             {

@@ -3,8 +3,8 @@ import { EmbedBuilder } from "discord.js";
 
 function buildInstallEmbed(): EmbedBuilder {
     return new EmbedBuilder()
-        .setColor(0x00a500)
-        .setTitle("⬇️ Install TornTools")
+        .setColor("#00a500")
+        .setTitle(":arrow_down: Install TornTools")
         .setDescription(
             "Pick the store for your browser. Each listing covers the browsers listed under it.",
         )

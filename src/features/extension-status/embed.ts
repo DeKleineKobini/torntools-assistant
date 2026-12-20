@@ -1,4 +1,4 @@
-import { EmbedBuilder } from "discord.js";
+import { EmbedBuilder, type HexColorString } from "discord.js";
 import type { StatusRow } from "../../database/extension-status";
 import { STATUS_EMOJIS, STATUS_LABELS, STORE_LABELS } from "./stores";
 
@@ -6,11 +6,11 @@ function unix(ms: number): number {
     return Math.floor(ms / 1000);
 }
 
-function pickColor(rows: StatusRow[]): number {
-    if (rows.every((row) => row.status === "live")) return 0x00a500;
-    if (rows.some((row) => row.status === "cancelled")) return 0xed4245;
-    if (rows.some((row) => row.status === "on_hold")) return 0xe67e22;
-    return 0xf0b232;
+function pickColor(rows: StatusRow[]): HexColorString {
+    if (rows.every((row) => row.status === "live")) return "#00a500";
+    if (rows.some((row) => row.status === "cancelled")) return "#ed4245";
+    if (rows.some((row) => row.status === "on_hold")) return "#e67e22";
+    return "#f0b232";
 }
 
 export function buildStatusEmbed(version: string, rows: StatusRow[]): EmbedBuilder {
@@ -27,7 +27,7 @@ export function buildStatusEmbed(version: string, rows: StatusRow[]): EmbedBuild
                 lines.push(`-# Set by <@${row.changedBy}> · <t:${unix(row.changedAt)}:R>`);
             }
         }
-        if (row.lastCheckFailed) lines.push("⚠️ Last check failed");
+        if (row.lastCheckFailed) lines.push(":warning: Last check failed");
 
         embed.addFields({ name: STORE_LABELS[row.store], value: lines.join("\n") });
     }
